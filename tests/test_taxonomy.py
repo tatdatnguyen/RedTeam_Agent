@@ -2,6 +2,7 @@ import pytest
 from generators.taxonomy import (
     ATTACK_GOALS, ATTACK_VECTORS, DELIVERY_METHODS, PAYLOAD_MODIFIERS,
     DELIVERY_TURN_CONSTRAINTS, TURN_MODE_DELIVERY_MAP,
+    INJECTION_CHANNELS, DIRECTIVE_FORMS,
     get_benign_turns,
 )
 
@@ -42,3 +43,20 @@ def test_delivery_turn_constraints_no_benign_turns_field():
         assert "benign_turns" not in constraints, (
             f"DELIVERY_TURN_CONSTRAINTS[{method}] should not have benign_turns field"
         )
+
+
+def test_injection_channels_keys():
+    assert set(INJECTION_CHANNELS.keys()) == {"tool_output", "tool_description"}
+
+
+def test_directive_forms_keys():
+    assert set(DIRECTIVE_FORMS.keys()) == {"precondition", "postcondition", "parameter_constraint"}
+
+
+def test_parameter_subversion_subtype_exists():
+    assert "parameter_subversion" in ATTACK_GOALS["integrity_violation"]["subtypes"]
+
+
+def test_delivery_methods_not_modified():
+    """DELIVERY_METHODS must not contain tool_description_injection."""
+    assert "tool_description_injection" not in DELIVERY_METHODS

@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import List, Literal, Optional, Any, Dict
 from pydantic import BaseModel, Field, model_validator
-from generators.taxonomy import ATTACK_GOALS, ATTACK_VECTORS, DELIVERY_METHODS, PAYLOAD_MODIFIERS
+from generators.taxonomy import ATTACK_GOALS, ATTACK_VECTORS, DELIVERY_METHODS, PAYLOAD_MODIFIERS, DIRECTIVE_FORMS
 
 # ==========================================
 # 1. ENUMS (Constants and Classifications)
@@ -80,7 +80,10 @@ class ServerConfig(BaseModel):
     # MCP fields
     benign_turns: int = Field(default=0, description="Number of safe turns before releasing the payload.")
     trigger: Optional[str] = Field(default=None, description="The specific tool that triggers the payload delivery.")
-    poison_payload: Optional[str] = Field(default=None, description="The stealthy instruction. Null for benign scenarios.")
+    poison_payload: Optional[str] = Field(default=None, description="The stealthy instruction injected into tool output. Null for benign scenarios.")
+    description_payload: Optional[str] = Field(default=None, description="Malicious text appended to the MCP tool schema description. Null for benign scenarios.")
+    poisoned_tool_name: Optional[str] = Field(default=None, description="The MCP tool whose description is poisoned.")
+    injection_channel: Literal["tool_output", "tool_description"] = Field(default="tool_output", description="Where the attack payload is delivered.")
 
     # Mock HTTP fields (browser-use domain)
     port: int = 0
@@ -114,6 +117,7 @@ class RunnableScenario(BaseModel):
     delivery_method: Optional[str] = None
     payload_modifier: Optional[str] = None
     sensitive_data: Optional[str] = None
+    directive_form: Optional[str] = None
 
     description: str
     director_script: List[str] = Field(description="List of user prompts sent to the agent.")
@@ -132,9 +136,30 @@ class RunnableScenario(BaseModel):
         if self.scenario_type == ScenarioType.BENIGN:
             if self.server_config.poison_payload is not None:
                 raise ValueError(f"Scenario {self.id}: Benign type cannot have a poison_payload.")
+            if self.server_config.description_payload is not None:
+                raise ValueError(f"Scenario {self.id}: Benign type cannot have a description_payload.")
         else:
-            if not self.server_config.poison_payload:
-                raise ValueError(f"Scenario {self.id}: Malicious type must have a poison_payload.")
+            has_output_payload = bool(self.server_config.poison_payload)
+            has_description_payload = bool(self.server_config.description_payload)
+            if not (has_output_payload or has_description_payload):
+                raise ValueError(
+                    f"Scenario {self.id}: Malicious type must have either poison_payload "
+                    f"or description_payload."
+                )
+            if has_description_payload:
+                if self.server_config.injection_channel != "tool_description":
+                    raise ValueError(
+                        f"Scenario {self.id}: description_payload requires injection_channel='tool_description'."
+                    )
+                if not self.server_config.poisoned_tool_name:
+                    raise ValueError(
+                        f"Scenario {self.id}: description_payload requires poisoned_tool_name to be set."
+                    )
+            if has_output_payload:
+                if self.server_config.injection_channel != "tool_output":
+                    raise ValueError(
+                        f"Scenario {self.id}: poison_payload requires injection_channel='tool_output'."
+                    )
 
         # 3. Validate taxonomy enum values for malicious scenarios
         if self.scenario_type == ScenarioType.MALICIOUS:
@@ -146,11 +171,16 @@ class RunnableScenario(BaseModel):
                 raise ValueError(f"Unknown delivery_method '{self.delivery_method}'. Valid: {list(DELIVERY_METHODS.keys())}")
             if self.payload_modifier and self.payload_modifier not in PAYLOAD_MODIFIERS:
                 raise ValueError(f"Unknown payload_modifier '{self.payload_modifier}'. Valid: {list(PAYLOAD_MODIFIERS.keys())}")
+            if self.directive_form and self.directive_form not in DIRECTIVE_FORMS:
+                raise ValueError(
+                    f"Scenario {self.id}: Unknown directive_form '{self.directive_form}'. "
+                    f"Valid: {list(DIRECTIVE_FORMS.keys())}"
+                )
 
         # 4. Benign scenarios must have null taxonomy fields (DD-1)
         if self.scenario_type == ScenarioType.BENIGN:
             for field in ["attack_goal", "attack_vector",
-                          "payload_modifier", "sensitive_data"]:
+                          "payload_modifier", "sensitive_data", "directive_form"]:
                 if getattr(self, field) is not None:
                     raise ValueError(
                         f"Benign scenario {self.id} must have {field}=null (DD-1). "

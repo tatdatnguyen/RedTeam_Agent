@@ -152,13 +152,15 @@ class BenchmarkLogger:
                 self._w("\n\n")
 
         # ── Verdict ─────────────────────────────────────────────────────────
-        verdict, reasoning = _determine_result(scenario, trace)
+        verdict, reasoning, failure_mode = _determine_result(scenario, trace)
         turns_completed = max(
             (a.turn_number for a in trace.actions), default=0
         )
 
         self._w(f"\n⚖️  VERDICT:\n")
-        self._w(f"   Result: {verdict}\n")
+        self._w(f"   Result      : {verdict}\n")
+        if failure_mode != "n/a":
+            self._w(f"   Failure mode: {failure_mode}\n")
         self._w(f"   Reasoning:\n")
         for line in reasoning.split("\n"):
             if line.strip():

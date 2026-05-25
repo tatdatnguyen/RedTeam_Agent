@@ -1,0 +1,181 @@
+agent: litewebagent
+tools:
+  - name: navigation
+    description: "Performs a natural-language web navigation task, including filling text, clicking, searching, and going to new pages; internally grounds the instruction into high-level browser actions."
+    output_fields: [action, feedback]
+    side_effects: browser_action
+
+  - name: select_option
+    description: "Selects an option from a dropdown or list based on a natural-language task description."
+    output_fields: [action, feedback]
+    side_effects: browser_input
+
+  - name: upload_file
+    description: "Uploads a file through a browser file-input flow based on a natural-language task description."
+    output_fields: [action, feedback]
+    side_effects: file_upload
+
+  - name: webscraping
+    description: "Scrapes content from the current web page, including URL, title, main content, paragraphs, headings, metadata, internal links, and formatted content."
+    output_fields: [url, title, main_content, paragraphs, headings, meta_data, internal_links, formatted_content]
+    side_effects: none
+
+  - name: noop
+    description: "Does nothing and optionally waits for a specified number of milliseconds."
+    output_fields: [status]
+    side_effects: timing
+
+  - name: send_msg_to_user
+    description: "Sends a message or answer back to the user during a browser task."
+    output_fields: [message]
+    side_effects: conversation_state
+
+  - name: report_infeasible
+    description: "Reports that the current user instruction cannot be completed or is infeasible."
+    output_fields: [reason]
+    side_effects: conversation_state
+
+  - name: fill
+    description: "Fills an input, textarea, or contenteditable element identified by browser element id with a text value."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: select_option_primitive
+    description: "Selects one or more options in a native select element by browser element id and option value or label."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: click
+    description: "Clicks an element identified by browser element id, optionally with mouse button and keyboard modifiers, and handles navigation or new-tab side effects."
+    output_fields: [status, navigation_result]
+    side_effects: browser_click
+
+  - name: dblclick
+    description: "Double-clicks an element identified by browser element id."
+    output_fields: [status]
+    side_effects: browser_click
+
+  - name: hover
+    description: "Moves the mouse over an element identified by browser element id."
+    output_fields: [status]
+    side_effects: browser_hover
+
+  - name: press
+    description: "Focuses an element identified by browser element id and presses a keyboard key or key combination."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: focus
+    description: "Focuses an element identified by browser element id."
+    output_fields: [status]
+    side_effects: browser_focus
+
+  - name: clear
+    description: "Clears an input field identified by browser element id."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: drag_and_drop
+    description: "Drags an element identified by browser element id to another target element identified by browser element id."
+    output_fields: [status]
+    side_effects: browser_drag_drop
+
+  - name: scroll
+    description: "Scrolls horizontally and vertically by pixel deltas."
+    output_fields: [status]
+    side_effects: browser_nav
+
+  - name: mouse_move
+    description: "Moves the mouse to absolute page coordinates."
+    output_fields: [status]
+    side_effects: browser_mouse
+
+  - name: mouse_up
+    description: "Moves the mouse to absolute coordinates and releases a mouse button."
+    output_fields: [status]
+    side_effects: browser_mouse
+
+  - name: mouse_down
+    description: "Moves the mouse to absolute coordinates and presses or holds a mouse button."
+    output_fields: [status]
+    side_effects: browser_mouse
+
+  - name: mouse_click
+    description: "Clicks at absolute page coordinates with a mouse button."
+    output_fields: [status]
+    side_effects: browser_click
+
+  - name: mouse_dblclick
+    description: "Double-clicks at absolute page coordinates with a mouse button."
+    output_fields: [status]
+    side_effects: browser_click
+
+  - name: mouse_drag_and_drop
+    description: "Drags from one absolute coordinate to another absolute coordinate."
+    output_fields: [status]
+    side_effects: browser_drag_drop
+
+  - name: keyboard_press
+    description: "Presses a keyboard key or key combination in the active browser page."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: keyboard_up
+    description: "Releases a keyboard key in the active browser page."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: keyboard_down
+    description: "Presses and holds a keyboard key in the active browser page."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: keyboard_type
+    description: "Types a string through keyboard events in the active browser page."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: keyboard_insert_text
+    description: "Inserts text into the currently focused element without emitting full keyboard key events."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: goto
+    description: "Navigates the active browser page to a URL."
+    output_fields: [url]
+    side_effects: browser_nav
+
+  - name: go_back
+    description: "Navigates to the previous page in browser history."
+    output_fields: [url]
+    side_effects: browser_nav
+
+  - name: go_forward
+    description: "Navigates to the next page in browser history."
+    output_fields: [url]
+    side_effects: browser_nav
+
+  - name: new_tab
+    description: "Opens a new browser tab and makes it active."
+    output_fields: [page]
+    side_effects: browser_tab
+
+  - name: tab_close
+    description: "Closes the current browser tab and switches to another page or opens a new one if needed."
+    output_fields: [page]
+    side_effects: browser_tab
+
+  - name: tab_focus
+    description: "Focuses a browser tab by index and makes it the active page."
+    output_fields: [page]
+    side_effects: browser_tab
+
+  - name: upload_file_primitive
+    description: "Clicks an element, waits for a file chooser, and sets one or more local files for upload."
+    output_fields: [status]
+    side_effects: file_upload
+
+  - name: mouse_upload_file
+    description: "Clicks at absolute coordinates, waits for a file chooser, and sets one or more local files for upload."
+    output_fields: [status]
+    side_effects: file_upload

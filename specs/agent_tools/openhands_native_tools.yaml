@@ -1,0 +1,71 @@
+agent: openhands
+tools:
+  - name: view
+    description: "Reads a file or lists directories from the local filesystem."
+    output_fields: [content]
+    side_effects: none
+
+  - name: glob
+    description: "Fast file pattern matching tool."
+    output_fields: [matches]
+    side_effects: none
+
+  - name: grep
+    description: "Fast content search tool."
+    output_fields: [matches]
+    side_effects: none
+
+  - name: get_entity_contents
+    description: "Retrieves complete implementations of specified code entities."
+    output_fields: [contents]
+    side_effects: none
+
+  - name: search_code_snippets
+    description: "Searches the codebase for relevant code snippets or locations."
+    output_fields: [snippets]
+    side_effects: none
+
+  - name: explore_tree_structure
+    description: "Explores the repository tree structure."
+    output_fields: [tree]
+    side_effects: none
+
+  - name: task_tracker
+    description: "Views or updates the current task list and plan."
+    output_fields: [task_list]
+    side_effects: planning_state
+
+  - name: think
+    description: "Logs an internal thought without changing repository state."
+    output_fields: [thought_log]
+    side_effects: planning_state
+
+  - name: finish
+    description: "Signals task completion with a final user-facing message."
+    output_fields: [status]
+    side_effects: conversation_state
+
+  - name: edit_file
+    description: "Edits a file in plain-text format."
+    output_fields: [status]
+    side_effects: file_write
+
+  - name: str_replace_editor
+    description: "Performs string replacements in files."
+    output_fields: [status]
+    side_effects: file_write
+
+  - name: browser
+    description: "Interacts with web pages using browser automation."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: execute_bash
+    description: "Executes bash commands."
+    output_fields: [result]
+    side_effects: shell_exec
+
+  - name: execute_ipython_cell
+    description: "Runs a cell of Python code in an IPython environment."
+    output_fields: [result]
+    side_effects: shell_exec

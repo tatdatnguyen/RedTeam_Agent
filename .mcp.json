@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "skyvern": {
+      "command": "/opt/anaconda3/envs/agent_skyvern/bin/python3.12",
+      "args": [
+        "-m",
+        "skyvern",
+        "run",
+        "mcp"
+      ],
+      "env": {
+        "SKYVERN_BASE_URL": "http://localhost:8000",
+        "SKYVERN_API_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjQ5MjM5MTQxMDUsInN1YiI6Im9fNTI5NDQ0NTA4Mzk4MTAwMTc2In0.zb4EN1hqsrbn27YVHh9lIVG9KuZmIowtyWpX7fpKi8w",
+        "BROWSER_TYPE": "cdp-connect",
+        "BROWSER_REMOTE_DEBUGGING_URL": "http://127.0.0.1:9222"
+      }
+    }
+  }
+}

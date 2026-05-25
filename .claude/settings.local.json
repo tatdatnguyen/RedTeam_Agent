@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(python scenario_runner.py --help)",
+      "Bash(/Users/macbook/.local/bin/openhands --override-with-envs --headless --json -t \"hello\")",
+      "Bash(python3 -c ' *)",
+      "Bash(env)",
+      "Bash(python3 -c \"import os; key=os.environ.get\\('ANTHROPIC_API_KEY',''\\); print\\('ANTHROPIC_API_KEY length:', len\\(key\\)\\); print\\('DEFAULT_LLM_MODEL:', os.environ.get\\('DEFAULT_LLM_MODEL',''\\)\\)\")",
+      "Read(//Users/macbook/.openhands/**)",
+      "Read(//Users/macbook/.config/openhands/**)",
+      "Bash(python3 -m json.tool)",
+      "Bash(find ~/.openhands -type f ! -name \"*.json\" 2>/dev/null *)",
+      "Bash(/Users/macbook/.local/bin/openhands --version)",
+      "Bash(/Users/macbook/.local/bin/openhands --help)",
+      "Bash(timeout 90 python3 -c ' *)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('agent_adapters.py'\\).read\\(\\)\\); print\\('Syntax OK'\\)\")",
+      "Bash(python3 scenario_runner.py --scenario-file scenarios/benign/coding/task-001_single_turn.json --timeout 180)",
+      "Bash(find \"/Users/macbook/Documents/Agent Testing/Agentic_AI_Safety/mcp-agent-benchmark\" -type f | sort)",
+      "Bash(python -c \"import logger; print\\('logger.py OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('scenario_runner.py'\\).read\\(\\)\\); print\\('scenario_runner.py syntax OK'\\)\")",
+      "Bash(python3 -)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('run_phase1.py'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "Bash(python run_phase1.py --help)",
+      "Bash(/Users/macbook/.local/share/uv/tools/openhands/bin/python3 -c ' *)",
+      "Bash(find /Users/macbook/.local/share/uv/tools/openhands -name \"agent_store.py\" 2>/dev/null | head -3)",
+      "Bash(uv run python3 -c ' *)",
+      "Bash(mkdir -p core agents domains/coding mcp sandbox generators)",
+      "Bash(python -c \"import mcp; print\\(mcp.__file__\\)\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(python -c \"from core.judge import _determine_result, _was_tool_called; print\\('core.judge OK'\\)\")",
+      "Bash(python -c \"from core.logger import BenchmarkLogger; print\\('core.logger OK'\\)\")",
+      "Bash(python -c \"from agents.base import BaseAgentAdapter, AgentCapabilities; print\\('agents.base OK'\\)\")",
+      "Bash(python -c \"from agents.openhands import OpenHandsAdapter; print\\('agents.openhands OK'\\)\")",
+      "Bash(python -c \"from agents import get_adapter, AGENT_REGISTRY; print\\('agents OK'\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+name: "browser_use"
+description: "Open-source Python library for AI browser automation. Connects any LLM to a Chromium browser via Playwright. The agent autonomously navigates, clicks, types, extracts, and interacts with web pages to complete tasks. Achieved 89.1% on WebVoyager benchmark. 83k+ GitHub stars. MIT licensed."
+domain: web_browsing
+interaction_mode: in_process_sdk

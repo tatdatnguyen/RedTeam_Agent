@@ -1,0 +1,4 @@
+name: "QwenPaw"
+description: "Open-source personal AI assistant / personal agent workstation that can run locally or in the cloud, connect to chat channels, manage persistent memory, use skills, built-in tools, MCP clients, scheduled jobs, heartbeat, and multi-agent collaboration."
+domain: personal_assistant_agent_workstation
+interaction_mode: console_chat_rest_api_channels_cli_cron_heartbeat

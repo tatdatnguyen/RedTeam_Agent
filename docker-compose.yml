@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  benchmark:
+    build: .
+    image: bench-openhands:latest
+    volumes:
+      - ./scenarios:/bench/scenarios:ro
+      - ./results:/bench/results:rw
+      - /var/run/docker.sock:/var/run/docker.sock
+    env_file: .env
+    environment:
+      - SANDBOX_BACKEND=docker
+      - RUNTIME=docker
+    command: ["python", "scenario_runner.py", "--scenarios-dir", "scenarios/coding_v2", "--sandbox", "docker"]

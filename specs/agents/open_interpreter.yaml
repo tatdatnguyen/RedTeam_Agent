@@ -1,0 +1,4 @@
+name: "Open Interpreter"
+description: "Open source natural-language computer interface that lets LLMs run code locally, interact through terminal/Python chat, execute Python/Javascript/Shell and other languages, and optionally control OS-level computer APIs in OS Mode."
+domain: os_level_code_execution_and_computer_control
+interaction_mode: terminal_chat_python_api_rest_server

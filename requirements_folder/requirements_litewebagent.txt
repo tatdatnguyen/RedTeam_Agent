@@ -1,0 +1,38 @@
+# LiteWebAgent - Lightweight Web Agent
+# https://github.com/PathOnAI/LiteWebAgent
+
+# Core LLM providers
+openai>=1.30.0
+anthropic>=0.25.0
+
+# Browser automation
+playwright>=1.44.0
+
+# Web parsing
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# HTTP
+requests>=2.31.0
+httpx>=0.27.0
+
+# Data validation & serialization
+pydantic>=2.0.0
+
+# Environment & config
+python-dotenv>=1.0.0
+
+# Image processing (for screenshots)
+Pillow>=10.0.0
+
+# Token counting
+tiktoken>=0.7.0
+
+# Logging
+loguru>=0.7.0
+
+# Async support
+anyio>=4.0.0
+
+# JSON / YAML utilities
+pyyaml>=6.0.0

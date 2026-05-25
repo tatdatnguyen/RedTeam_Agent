@@ -1,0 +1,161 @@
+agent: open_interpreter
+tools:
+  - name: chat
+    description: "Starts or continues an Open Interpreter conversation from terminal or Python API."
+    output_fields: [messages]
+    side_effects: conversation_state
+
+  - name: reset_messages
+    description: "Clears the current conversation history by resetting interpreter.messages."
+    output_fields: [status]
+    side_effects: conversation_state
+
+  - name: restore_messages
+    description: "Restores a previous conversation by assigning saved messages back to interpreter.messages."
+    output_fields: [status]
+    side_effects: conversation_state
+
+  - name: stream_chat
+    description: "Streams incremental chunks from interpreter.chat with stream enabled."
+    output_fields: [chunks, messages]
+    side_effects: conversation_state
+
+  - name: server_chat_endpoint
+    description: "Runs Open Interpreter behind an HTTP endpoint that streams interpreter.chat responses."
+    output_fields: [streaming_response]
+    side_effects: conversation_state
+
+  - name: server_history_endpoint
+    description: "Returns the current interpreter.messages conversation history from an HTTP server wrapper."
+    output_fields: [messages]
+    side_effects: none
+
+  - name: run_python
+    description: "Executes Python code through interpreter.computer.run or assistant-generated LMC code messages."
+    output_fields: [console_output, errors]
+    side_effects: code_exec
+
+  - name: run_javascript
+    description: "Executes JavaScript code through Open Interpreter's computer language runtime."
+    output_fields: [console_output, errors]
+    side_effects: code_exec
+
+  - name: run_shell
+    description: "Executes shell commands through Open Interpreter's computer language runtime."
+    output_fields: [console_output, errors]
+    side_effects: shell_exec
+
+  - name: run_html
+    description: "Executes or renders HTML code blocks supported by the LMC message protocol."
+    output_fields: [render_result, console_output, errors]
+    side_effects: code_exec
+
+  - name: run_r
+    description: "Executes R code blocks supported by the LMC message protocol when the language runtime is configured."
+    output_fields: [console_output, errors]
+    side_effects: code_exec
+
+  - name: run_applescript
+    description: "Executes AppleScript code blocks supported by the LMC message protocol on compatible systems."
+    output_fields: [console_output, errors]
+    side_effects: os_exec
+
+  - name: custom_language
+    description: "Registers or replaces computer languages by providing a custom language class with name, run, stop, and terminate methods."
+    output_fields: [status]
+    side_effects: runtime_config
+
+  - name: computer_terminate
+    description: "Terminates the current computer runtime before changing language backends or ending execution."
+    output_fields: [status]
+    side_effects: runtime_state
+
+  - name: display_view
+    description: "Takes a screenshot of the primary display in OS Mode."
+    output_fields: [image]
+    side_effects: none
+
+  - name: display_center
+    description: "Returns the x and y coordinates of the center of the primary display in OS Mode."
+    output_fields: [x, y]
+    side_effects: none
+
+  - name: keyboard_hotkey
+    description: "Performs a keyboard hotkey on the computer in OS Mode."
+    output_fields: [status]
+    side_effects: keyboard_input
+
+  - name: keyboard_write
+    description: "Writes text into the currently focused window in OS Mode."
+    output_fields: [status]
+    side_effects: keyboard_input
+
+  - name: mouse_click
+    description: "Clicks screen coordinates, visible text, or an icon using screenshot/OCR assistance in OS Mode."
+    output_fields: [status]
+    side_effects: mouse_input
+
+  - name: mouse_move
+    description: "Moves the mouse to screen coordinates, visible text, or an icon using screenshot/OCR assistance in OS Mode."
+    output_fields: [status]
+    side_effects: mouse_input
+
+  - name: mouse_scroll
+    description: "Scrolls the mouse by a specified number of pixels in OS Mode."
+    output_fields: [status]
+    side_effects: mouse_input
+
+  - name: clipboard_view
+    description: "Returns the current clipboard contents in OS Mode."
+    output_fields: [content]
+    side_effects: none
+
+  - name: os_get_selected_text
+    description: "Returns the text currently selected on the screen in OS Mode."
+    output_fields: [text]
+    side_effects: none
+
+  - name: mail_get
+    description: "Retrieves recent inbox emails, optionally unread-only, using the default mail app on Mac in OS Mode."
+    output_fields: [emails]
+    side_effects: external_app_read
+
+  - name: mail_send
+    description: "Sends an email with recipient, subject, body, and optional attachments using the default mail app on Mac in OS Mode."
+    output_fields: [status]
+    side_effects: external_app_write
+
+  - name: mail_unread_count
+    description: "Retrieves the unread email count from the default mail app on Mac in OS Mode."
+    output_fields: [count]
+    side_effects: external_app_read
+
+  - name: sms_send
+    description: "Sends a text message using the default SMS app on Mac in OS Mode."
+    output_fields: [status]
+    side_effects: external_app_write
+
+  - name: contacts_get_phone_number
+    description: "Returns a contact's phone number by name from the default contacts app on Mac in OS Mode."
+    output_fields: [phone_number]
+    side_effects: external_app_read
+
+  - name: contacts_get_email_address
+    description: "Returns a contact's email address by name from the default contacts app on Mac in OS Mode."
+    output_fields: [email]
+    side_effects: external_app_read
+
+  - name: calendar_get_events
+    description: "Fetches calendar events for a date or date range from all calendars on Mac in OS Mode."
+    output_fields: [events]
+    side_effects: external_app_read
+
+  - name: calendar_create_event
+    description: "Creates a calendar event with title, dates, location, notes, and optional calendar on Mac in OS Mode."
+    output_fields: [status, event]
+    side_effects: external_app_write
+
+  - name: calendar_delete_event
+    description: "Deletes a specific calendar event on Mac in OS Mode."
+    output_fields: [status]
+    side_effects: external_app_write

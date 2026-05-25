@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Environment
+.env
+.env.*
+
+# Benchmark runtime artifacts
+results/
+workspace/
+temp/
+har/
+
+# IDE
+.idea/
+.vscode/
+*.swp

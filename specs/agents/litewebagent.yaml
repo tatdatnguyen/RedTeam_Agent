@@ -1,0 +1,4 @@
+name: "LiteWebAgent"
+description: "Open-source VLM-based web agent suite for browser navigation tasks, with recursive function-calling agents, prompt agents, planning, memory, tree-search extensions, Playwright/Chromium browser control, FastAPI backend, Vercel-style web UI, and Chrome/CDP extension deployment."
+domain: web_browser_research_agent
+interaction_mode: python_cli_fastapi_chrome_extension

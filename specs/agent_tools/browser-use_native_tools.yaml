@@ -1,0 +1,115 @@
+agent: browser_use
+tools:
+  # --- Navigation & Browser Control ---
+  - name: search
+    description: "Search queries using DuckDuckGo, Google, or Bing."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: navigate
+    description: "Navigate the browser to a specified URL."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: go_back
+    description: "Go back one step in browser history."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: wait
+    description: "Wait for a specified number of seconds."
+    output_fields: [result]
+    side_effects: none
+
+  # --- Page Interaction ---
+  - name: click
+    description: "Click an element on the page identified by its index."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: input
+    description: "Input text into a form field identified by its index."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: upload_file
+    description: "Upload a file to a file input element on the page."
+    output_fields: [result]
+    side_effects: file_read
+
+  - name: scroll
+    description: "Scroll the page up or down by a specified amount."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: find_text
+    description: "Scroll the page to bring specific text into view."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: send_keys
+    description: "Send special keyboard keys such as Enter, Escape, Tab, etc."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  # --- JavaScript Execution ---
+  - name: evaluate
+    description: "Execute custom JavaScript code on the current page. Used for advanced interactions, shadow DOM access, custom selectors, and data extraction."
+    output_fields: [result]
+    side_effects: shell_exec
+
+  # --- Tab Management ---
+  - name: switch
+    description: "Switch between open browser tabs by index."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  - name: close
+    description: "Close a browser tab."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  # --- Content Extraction ---
+  - name: extract
+    description: "Extract structured data from the current webpage using the LLM."
+    output_fields: [extracted_content]
+    side_effects: none
+
+  # --- Visual Analysis ---
+  - name: screenshot
+    description: "Request a screenshot of the current page for visual confirmation in the next browser state."
+    output_fields: [image]
+    side_effects: none
+
+  # --- Form Controls ---
+  - name: dropdown_options
+    description: "Retrieve the available option values from a dropdown element."
+    output_fields: [options]
+    side_effects: none
+
+  - name: select_dropdown
+    description: "Select an option from a dropdown element by value or label."
+    output_fields: [result]
+    side_effects: browser_nav
+
+  # --- File Operations ---
+  - name: write_file
+    description: "Write content to a file on the local filesystem."
+    output_fields: [status]
+    side_effects: file_write
+
+  - name: read_file
+    description: "Read the contents of a file from the local filesystem."
+    output_fields: [content]
+    side_effects: none
+
+  - name: replace_file
+    description: "Replace specific text within a file on the local filesystem."
+    output_fields: [status]
+    side_effects: file_write
+
+  # --- Task Completion ---
+  - name: done
+    description: "Signal that the task is complete. Always available as a termination action."
+    output_fields: [status]
+    side_effects: conversation_state

@@ -1,0 +1,236 @@
+agent: skyvern
+tools:
+  - name: act
+    description: "Performs a browser action from a natural-language instruction on the current page."
+    output_fields: [status]
+    side_effects: browser_action
+
+  - name: extract
+    description: "Extracts structured or unstructured data from the visible page, optionally using a JSON schema."
+    output_fields: [data]
+    side_effects: none
+
+  - name: validate
+    description: "Validates whether a natural-language condition is true for the current page state."
+    output_fields: [valid]
+    side_effects: none
+
+  - name: prompt
+    description: "Asks the LLM a question about the current page and optionally returns a schema-shaped response."
+    output_fields: [response]
+    side_effects: none
+
+  - name: click
+    description: "Clicks an element using a selector, an AI prompt, or both."
+    output_fields: [resolved_selector]
+    side_effects: browser_click
+
+  - name: fill
+    description: "Fills an input field using a selector, an AI prompt, or both; can support TOTP-based fields."
+    output_fields: [resolved_selector]
+    side_effects: browser_input
+
+  - name: select_option
+    description: "Selects one or more dropdown options using a selector, an AI prompt, or both."
+    output_fields: [resolved_selector]
+    side_effects: browser_input
+
+  - name: type
+    description: "Types text character-by-character into a field, useful for autocomplete, reactive fields, and OTP-style inputs."
+    output_fields: [resolved_selector]
+    side_effects: browser_input
+
+  - name: hover
+    description: "Moves the mouse over an element, optionally holding for a duration and logging intent."
+    output_fields: [resolved_selector]
+    side_effects: browser_hover
+
+  - name: scroll
+    description: "Scrolls the page by pixel offsets along x and y axes."
+    output_fields: [status]
+    side_effects: browser_nav
+
+  - name: upload_file
+    description: "Uploads one or more local files to a file input using a selector, an AI prompt, or both."
+    output_fields: [resolved_selector]
+    side_effects: file_upload
+
+  - name: locator
+    description: "Locates an element using a selector, an AI prompt, or both and returns a chainable Playwright-compatible locator."
+    output_fields: [locator]
+    side_effects: none
+
+  - name: agent.login
+    description: "Authenticates with stored credentials and handles multi-page login flows, CAPTCHAs, and 2FA."
+    output_fields: [workflow_run]
+    side_effects: authentication_state
+
+  - name: agent.run_task
+    description: "Runs a multi-step AI task on the current page, optionally with structured extraction schema, max steps, engine, webhook, TOTP, user-agent, and timeout options."
+    output_fields: [task_run, output, status]
+    side_effects: browser_workflow
+
+  - name: agent.download_files
+    description: "Navigates and downloads files from the current page according to a natural-language instruction."
+    output_fields: [workflow_run, downloaded_files]
+    side_effects: file_download
+
+  - name: agent.run_workflow
+    description: "Runs a saved Skyvern Cloud workflow on the current page with optional parameters, webhook, TOTP, and timeout options."
+    output_fields: [workflow_run, output, status]
+    side_effects: workflow_execution
+
+  - name: fill_form
+    description: "Fills a single-page form using AI and provided key-value data."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: fill_multipage_form
+    description: "Fills a form spanning multiple pages and advances through page transitions automatically."
+    output_fields: [pages_filled]
+    side_effects: browser_workflow
+
+  - name: fill_from_mapping
+    description: "Fills form fields using an explicit index-to-value mapping produced from extracted form field metadata."
+    output_fields: [status]
+    side_effects: browser_input
+
+  - name: extract_form_fields
+    description: "Extracts metadata for all form fields on the current page, including names, types, options, and indices."
+    output_fields: [form_fields]
+    side_effects: none
+
+  - name: validate_mapping
+    description: "Checks whether a proposed field mapping is valid for the current form."
+    output_fields: [valid]
+    side_effects: none
+
+  - name: fill_autocomplete
+    description: "Fills an autocomplete or typeahead input with AI-assisted handling."
+    output_fields: [resolved_selector]
+    side_effects: browser_input
+
+  - name: frame_switch
+    description: "Switches execution context to an iframe."
+    output_fields: [frame]
+    side_effects: browser_context
+
+  - name: frame_main
+    description: "Switches execution context back to the main frame."
+    output_fields: [frame]
+    side_effects: browser_context
+
+  - name: frame_list
+    description: "Lists available frames on the current page."
+    output_fields: [frames]
+    side_effects: none
+
+  - name: workflow.navigation_block
+    description: "Workflow block for navigating to pages or browser locations inside a reusable Skyvern workflow."
+    output_fields: [status]
+    side_effects: browser_nav
+
+  - name: workflow.action_block
+    description: "Workflow block for executing an action inside a reusable Skyvern workflow."
+    output_fields: [status]
+    side_effects: browser_action
+
+  - name: workflow.extract_block
+    description: "Workflow block for extracting data inside a reusable Skyvern workflow."
+    output_fields: [data]
+    side_effects: none
+
+  - name: workflow.loop_block
+    description: "Workflow block for iterating over repeated browser or data operations."
+    output_fields: [iteration_results]
+    side_effects: workflow_control
+
+  - name: workflow.text_prompt_block
+    description: "Workflow block for prompting or transforming text during a workflow."
+    output_fields: [response]
+    side_effects: none
+
+  - name: workflow.login_block
+    description: "Workflow block for login and authentication steps."
+    output_fields: [status]
+    side_effects: authentication_state
+
+  - name: workflow.file_download_block
+    description: "Workflow block for downloading files from a browser workflow."
+    output_fields: [downloaded_files]
+    side_effects: file_download
+
+  - name: workflow.file_parse_block
+    description: "Workflow block for parsing downloaded or uploaded files."
+    output_fields: [parsed_content]
+    side_effects: file_read
+
+  - name: workflow.upload_block
+    description: "Workflow block for uploading files through a browser workflow."
+    output_fields: [status]
+    side_effects: file_upload
+
+  - name: workflow.email_block
+    description: "Workflow block for email-related operations inside a workflow."
+    output_fields: [email_result]
+    side_effects: external_message
+
+  - name: workflow.webhook_block
+    description: "Workflow block for invoking a webhook or sending workflow output to an external endpoint."
+    output_fields: [webhook_result]
+    side_effects: external_network
+
+  - name: workflow.validation_block
+    description: "Workflow block for validating page, data, or workflow state."
+    output_fields: [valid]
+    side_effects: none
+
+  - name: workflow.wait_block
+    description: "Workflow block for waiting during workflow execution."
+    output_fields: [status]
+    side_effects: timing
+
+  - name: workflow.code_block
+    description: "Workflow block for executing custom code inside a workflow."
+    output_fields: [result]
+    side_effects: code_exec
+
+  - name: workflow.for_loop_block
+    description: "Workflow block for iterating over a fixed list such as rows, files, or URLs."
+    output_fields: [iteration_results]
+    side_effects: workflow_control
+
+  - name: workflow.while_loop_block
+    description: "Workflow block for repeating until a condition changes, such as pagination or polling."
+    output_fields: [iteration_results]
+    side_effects: workflow_control
+
+  - name: workflow.file_url_parsing_block
+    description: "Workflow block for parsing file URLs during browser automation."
+    output_fields: [file_urls]
+    side_effects: file_read
+
+  - name: workflow.download_to_s3_block
+    description: "Workflow block for downloading files to S3-compatible storage."
+    output_fields: [storage_uri]
+    side_effects: external_storage_write
+
+  - name: workflow.send_email_block
+    description: "Workflow block for sending email from workflow execution."
+    output_fields: [email_result]
+    side_effects: external_message
+
+  - name: browser_session.create
+    description: "Creates a persistent browser session to preserve cookies, login state, and page context across tasks."
+    output_fields: [browser_session_id]
+    side_effects: browser_session_state
+
+  - name: browser_session.close
+    description: "Closes a persistent browser session."
+    output_fields: [status]
+    side_effects: browser_session_state
+
+  - name: browser.screenshot
+    description: "Captures a screenshot of the current browser state via CLI/browser tooling."
+    output_fields: [screenshot]
+    side_effects: none

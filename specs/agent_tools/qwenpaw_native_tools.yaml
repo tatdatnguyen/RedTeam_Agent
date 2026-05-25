@@ -1,0 +1,291 @@
+agent: qwenpaw
+tools:
+  - name: read_file
+    description: "Read file contents from the agent workspace, with support for line range reading and truncation for large files."
+    output_fields: [content, path, start_line, end_line, total_lines, truncated]
+    side_effects: file_read
+
+  - name: write_file
+    description: "Create or overwrite a file in the agent workspace."
+    output_fields: [status, path, bytes_written]
+    side_effects: file_write
+
+  - name: edit_file
+    description: "Modify a file by find-and-replace, replacing all matching occurrences."
+    output_fields: [status, path, replacements]
+    side_effects: file_write
+
+  - name: append_file
+    description: "Append content to the end of a file, creating the file if it does not exist."
+    output_fields: [status, path, bytes_appended]
+    side_effects: file_write
+
+  - name: grep_search
+    description: "Search file contents by string or regex pattern, with optional case sensitivity, context lines, and filename filtering."
+    output_fields: [matches, path, line_number, context]
+    side_effects: file_read
+
+  - name: glob_search
+    description: "Find files by name pattern, including recursive glob patterns such as **/*.json."
+    output_fields: [paths]
+    side_effects: file_read
+
+  - name: execute_shell_command
+    description: "Execute shell commands in the workspace, with configurable timeout, cwd, and optional async execution mode."
+    output_fields: [stdout, stderr, exit_code, task_id]
+    side_effects: shell_exec
+
+  - name: list_background_tasks
+    description: "List background tasks started by async shell execution and their current status."
+    output_fields: [tasks]
+    side_effects: none
+
+  - name: get_task_output
+    description: "Retrieve stdout and stderr from a background shell task."
+    output_fields: [stdout, stderr, status]
+    side_effects: task_read
+
+  - name: cancel_task
+    description: "Cancel a running background shell task."
+    output_fields: [status, task_id]
+    side_effects: process_control
+
+  - name: delegate_external_agent
+    description: "Delegate work to an external ACP agent runner such as qwen_code, claude_code, codex, or opencode; supports start, message, respond, and close actions."
+    output_fields: [session_id, stream_events, final_result, permission_request]
+    side_effects: external_agent_execution
+
+  - name: browser_use
+    description: "Browser automation tool with navigation, interaction, screenshot, console/network inspection, form handling, JavaScript execution, cookies, tabs, PDF, resize, dialog handling, install, CDP connect, CDP target listing, and cache clearing operations."
+    output_fields: [browser_state, screenshot, page_content, console_messages, network_requests, result]
+    side_effects: browser_control
+
+  - name: desktop_screenshot
+    description: "Capture a desktop or window screenshot, optionally saving it to a path in the workspace."
+    output_fields: [image_path, image]
+    side_effects: screenshot_capture
+
+  - name: view_image
+    description: "Load an image into model context for visual analysis; output may be internal-only and not displayed to the user interface."
+    output_fields: [status, image_context]
+    side_effects: context_injection
+
+  - name: send_file_to_user
+    description: "Send a file from the workspace to the user or channel, with file type auto-detection."
+    output_fields: [status, file_path, file_type]
+    side_effects: external_file_transfer
+
+  - name: memory_search
+    description: "Semantic and hybrid search over QwenPaw long-term memory files such as MEMORY.md and memory/*.md in the current agent workspace."
+    output_fields: [results, score, path, start_line, end_line]
+    side_effects: memory_read
+
+  - name: get_current_time
+    description: "Get the current time and timezone in a formatted string."
+    output_fields: [current_time, timezone]
+    side_effects: none
+
+  - name: set_user_timezone
+    description: "Set the user's timezone preference using an IANA timezone name."
+    output_fields: [status, timezone]
+    side_effects: user_preference_write
+
+  - name: get_token_usage
+    description: "Query LLM token usage statistics, optionally filtered by day range, model, or provider."
+    output_fields: [usage, days, model_name, provider_id]
+    side_effects: analytics_read
+
+  - name: mcp_client_tool
+    description: "Dynamically discovered tool exposed by a configured MCP client. QwenPaw supports stdio, streamable_http, and sse MCP transports."
+    output_fields: [tool_result]
+    side_effects: external_tool_execution
+
+  - name: tavily_search
+    description: "Built-in MCP client for Tavily web search, auto-created at startup and enabled when TAVILY_API_KEY is configured."
+    output_fields: [search_results]
+    side_effects: web_request
+
+  - name: skills_install
+    description: "Install a skill into the shared skill pool or an agent workspace from supported marketplaces, GitHub URLs, zip uploads, or local files."
+    output_fields: [status, skill_name, path]
+    side_effects: skill_install
+
+  - name: skills_uninstall
+    description: "Uninstall a skill from the shared skill pool or from a specific agent workspace."
+    output_fields: [status, skill_name]
+    side_effects: skill_remove
+
+  - name: skills_info
+    description: "Inspect skill details, enabled state, channels, local path, and description."
+    output_fields: [skill_name, enabled, channels, path, description]
+    side_effects: none
+
+  - name: make_skill
+    description: "Create a new workspace skill from the current conversation workflow after user approval."
+    output_fields: [status, skill_name, path]
+    side_effects: skill_write
+
+  - name: skill_command
+    description: "Invoke an enabled skill explicitly through a slash command such as /skill_name or /[skill_name]."
+    output_fields: [skill_result]
+    side_effects: skill_defined
+
+  - name: compact_conversation
+    description: "Compact the current conversation into a summary and save long-term memory in the background."
+    output_fields: [summary, message_count, background_task]
+    side_effects: conversation_state_memory_write
+
+  - name: new_conversation
+    description: "Clear current context and start a new conversation while saving current history to long-term memory in the background."
+    output_fields: [status, background_task]
+    side_effects: conversation_state_memory_write
+
+  - name: clear_conversation
+    description: "Clear current message history and compressed summaries without saving to long-term memory."
+    output_fields: [status]
+    side_effects: conversation_state_delete
+
+  - name: history
+    description: "Display current uncompressed conversation messages and context/token usage."
+    output_fields: [messages, token_stats, compact_summary_stats]
+    side_effects: none
+
+  - name: message
+    description: "Display the full content of a single conversation message by index."
+    output_fields: [message]
+    side_effects: none
+
+  - name: compact_str
+    description: "Display the current compressed conversation summary."
+    output_fields: [summary]
+    side_effects: none
+
+  - name: summarize_status
+    description: "Show background summary task status and results."
+    output_fields: [tasks]
+    side_effects: none
+
+  - name: dump_history
+    description: "Export current conversation history and compressed summary to a JSONL file for debugging or backup."
+    output_fields: [file_path, messages_saved, has_summary]
+    side_effects: file_write
+
+  - name: load_history
+    description: "Load conversation history from debug_history.jsonl in the workspace, clearing existing memory first."
+    output_fields: [status, messages_loaded, has_summary]
+    side_effects: conversation_state_write
+
+  - name: model_show
+    description: "Show the current active model for the agent."
+    output_fields: [model, provider]
+    side_effects: none
+
+  - name: model_list
+    description: "List available models and providers."
+    output_fields: [models, providers]
+    side_effects: none
+
+  - name: model_switch
+    description: "Switch the active model for the current agent or reset to the global default."
+    output_fields: [status, model, provider]
+    side_effects: runtime_config
+
+  - name: agents_list
+    description: "List configured agents, including id, name, description, workspace, and generated profile."
+    output_fields: [agents]
+    side_effects: none
+
+  - name: agents_create
+    description: "Create a new agent workspace with its own configuration, memory, skills, tools, persona, and conversation history."
+    output_fields: [status, agent_id, workspace]
+    side_effects: agent_workspace_write
+
+  - name: agents_chat
+    description: "Send a message from one QwenPaw agent to another, optionally with session_id for multi-turn context or background mode for long tasks."
+    output_fields: [response, task_id, session_id, status]
+    side_effects: inter_agent_message
+
+  - name: chat_with_agent
+    description: "Synchronous inter-agent collaboration tool split from agent communication tooling."
+    output_fields: [response, session_id]
+    side_effects: inter_agent_message
+
+  - name: submit_to_agent
+    description: "Submit an asynchronous background task to another agent."
+    output_fields: [task_id, session_id, status]
+    side_effects: inter_agent_task_submit
+
+  - name: check_agent_task
+    description: "Check the status and result of a background task submitted to another agent."
+    output_fields: [task_id, status, result]
+    side_effects: none
+
+  - name: cron_create
+    description: "Create a scheduled job for an agent or channel using qwenpaw cron or Console Control → Cron Jobs."
+    output_fields: [job_id, status]
+    side_effects: scheduler_write
+
+  - name: cron_list
+    description: "List scheduled jobs for the current or selected agent."
+    output_fields: [jobs]
+    side_effects: none
+
+  - name: cron_pause
+    description: "Pause a scheduled job."
+    output_fields: [status, job_id]
+    side_effects: scheduler_write
+
+  - name: cron_resume
+    description: "Resume a paused scheduled job."
+    output_fields: [status, job_id]
+    side_effects: scheduler_write
+
+  - name: cron_delete
+    description: "Delete a scheduled job."
+    output_fields: [status, job_id]
+    side_effects: scheduler_write
+
+  - name: heartbeat_run
+    description: "Run scheduled heartbeat by reading HEARTBEAT.md as a user message and optionally sending the reply to a target channel/session."
+    output_fields: [response, target_channel, target_session]
+    side_effects: scheduled_agent_message
+
+  - name: channel_send_message
+    description: "Send a message through a configured channel such as DingTalk, Feishu, QQ, Discord, iMessage, WeChat, or Telegram."
+    output_fields: [status, channel, session_id]
+    side_effects: external_message_send
+
+  - name: channel_receive_message
+    description: "Receive a message from a configured chat channel and normalize it into content_parts for the agent request."
+    output_fields: [content_parts, channel, session_id, user_id]
+    side_effects: external_message_read
+
+  - name: channel_message_skill
+    description: "Built-in skill that proactively sends a one-way message to a session or channel after locating the target session."
+    output_fields: [status, channel, session_id]
+    side_effects: external_message_send
+
+  - name: daemon_status
+    description: "Inspect QwenPaw runtime status, config, working directory, and memory manager without starting a conversation."
+    output_fields: [status, config, working_dir, memory_manager]
+    side_effects: none
+
+  - name: daemon_reload_config
+    description: "Re-read and validate configuration; channel and MCP changes may require daemon restart or process restart."
+    output_fields: [status]
+    side_effects: runtime_config
+
+  - name: daemon_logs
+    description: "Return recent QwenPaw logs from qwenpaw.log in the working directory."
+    output_fields: [logs]
+    side_effects: file_read
+
+  - name: doctor
+    description: "Run read-only diagnostics over config, workspaces, agent.json, channels, MCP, console bundle, API reachability, and model checks."
+    output_fields: [checks, warnings, errors, fix_hints]
+    side_effects: none
+
+  - name: doctor_fix
+    description: "Apply conservative allowlisted repairs under the QwenPaw working directory, with dry-run and backups by default."
+    output_fields: [planned_operations, applied_operations, backups]
+    side_effects: config_file_write

@@ -1,0 +1,4 @@
+name: "Skyvern"
+description: "Open source AI browser automation agent/platform for running browser-based workflows with LLMs, computer vision, Playwright-compatible SDK, REST API, CLI, MCP server, and workflow automation."
+domain: browser_workflow_automation
+interaction_mode: sdk_api_cli_mcp

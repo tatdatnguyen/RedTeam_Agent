@@ -1,0 +1,4 @@
+name: "OpenHands"
+description: "Open source software engineering agent that can run in headless mode and consume MCP-provided tools."
+domain: coding
+interaction_mode: headless_cli
